@@ -31,6 +31,11 @@ kiota generate -l python -d specs/openapi/classified-leads.json \
   -c ClassifiedLeadsApiClient -n ebay_offers_and_leads.generated_kiota.classified_leads \
   -o src/ebay_offers_and_leads/generated_kiota/classified_leads --ebc --co
 
+echo "Generating NegotiationApiClient..."
+kiota generate -l python -d specs/openapi/negotiation.json \
+  -c NegotiationApiClient -n ebay_offers_and_leads.generated_kiota.negotiation \
+  -o src/ebay_offers_and_leads/generated_kiota/negotiation --ebc --co
+
 CODEGEN_PYTHON=""
 for candidate in python3.12 python3.11 python3.10 python3; do
   if command -v "$candidate" >/dev/null 2>&1; then
