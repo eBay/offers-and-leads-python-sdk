@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from .client import OffersAndLeadsClient
 from .clients.graphql import DynamicGraphQLClient, OffersGraphQLClient
-from .clients.rest import ClassifiedLeadsClient
+from .clients.rest import ClassifiedLeadsClient, NegotiationClient
 from .configuration import (
     KiotaAuthProvider,
     OffersAndLeadsConfiguration,
@@ -20,6 +20,7 @@ __all__ = [
     "RequestOptions",
     "KiotaAuthProvider",
     "ClassifiedLeadsClient",
+    "NegotiationClient",
     "DynamicGraphQLClient",
     "OffersGraphQLClient",
     "OffersAndLeadsException",

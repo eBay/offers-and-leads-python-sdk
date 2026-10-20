@@ -15,7 +15,7 @@
 
 from __future__ import annotations
 
-import os
+from typing import TypeVar
 
 import httpx
 from kiota_abstractions.authentication.base_bearer_token_authentication_provider import (
@@ -26,6 +26,7 @@ from kiota_http.httpx_request_adapter import HttpxRequestAdapter
 from .clients.graphql.dynamic_graphql_client import DynamicGraphQLClient
 from .clients.graphql.offers_graphql_client import OffersGraphQLClient
 from .clients.rest.classified_leads_client import ClassifiedLeadsClient
+from .clients.rest.negotiation_client import NegotiationClient
 from .configuration.kiota_auth_provider import KiotaAuthProvider
 from .configuration.offers_and_leads_configuration import (
     OffersAndLeadsConfiguration,
@@ -33,6 +34,9 @@ from .configuration.offers_and_leads_configuration import (
 from .generated_kiota.classified_leads.classified_leads_api_client import (
     ClassifiedLeadsApiClient,
 )
+from .generated_kiota.negotiation.negotiation_api_client import NegotiationApiClient
+
+T = TypeVar("T", ClassifiedLeadsApiClient, NegotiationApiClient)
 
 
 class OffersAndLeadsClient:
@@ -41,26 +45,37 @@ class OffersAndLeadsClient:
             config = OffersAndLeadsConfiguration()
         self.configuration = config
 
-        verify_tls = os.getenv("EBAY_QA_TLS_VERIFY", "true").lower() != "false"
         self._rest_http_client: httpx.AsyncClient = httpx.AsyncClient(
             timeout=httpx.Timeout(10.0, connect=10.0, read=30.0, write=30.0),
             limits=httpx.Limits(max_connections=100, max_keepalive_connections=20),
-            verify=verify_tls,
+            verify=True,
         )
 
         auth = BaseBearerTokenAuthenticationProvider(KiotaAuthProvider(config))
         self.classified_leads = ClassifiedLeadsClient(
             self._create_kiota_client(ClassifiedLeadsApiClient, auth, config.get_classified_leads_base_url()), config
         )
+        self.negotiation = NegotiationClient(
+            self._create_kiota_client(NegotiationApiClient, auth, config.get_negotiation_base_url()), config
+        )
         dynamic = DynamicGraphQLClient(config)
-        self.graphql: OffersGraphQLClient = OffersGraphQLClient(dynamic, config)
+        self._graphql_http_client: httpx.AsyncClient = httpx.AsyncClient(
+            timeout=httpx.Timeout(10.0, connect=10.0, read=30.0, write=30.0),
+            limits=httpx.Limits(max_connections=100, max_keepalive_connections=20),
+            verify=True,
+        )
+        self.graphql: OffersGraphQLClient = OffersGraphQLClient(
+            dynamic,
+            config,
+            http_client=self._graphql_http_client,
+        )
 
     def _create_kiota_client(
         self,
-        client_type: type[ClassifiedLeadsApiClient],
+        client_type: type[T],
         auth: BaseBearerTokenAuthenticationProvider,
         base_url: str,
-    ) -> ClassifiedLeadsApiClient:
+    ) -> T:
         adapter = HttpxRequestAdapter(auth, base_url=base_url, http_client=self._rest_http_client)
         adapter.base_url = base_url
         client = client_type(adapter)
@@ -70,7 +85,7 @@ class OffersAndLeadsClient:
 
     async def aclose(self) -> None:
         await self._rest_http_client.aclose()
-        await self.graphql.aclose()
+        await self._graphql_http_client.aclose()
 
     async def close(self) -> None:
         await self.aclose()
