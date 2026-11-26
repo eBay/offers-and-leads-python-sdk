@@ -35,7 +35,7 @@ class Offer(AdditionalDataHolder, Parsable):
 
     # If set to <code>true</code>, the buyer is allowed to make a counter-offer to the seller's offer.
     allow_counter_offer: Optional[bool] = None
-    # This complex type identifies an eBay user<!-- by either their <b>maskedUsername</b> or their full <b>username</b>-->.
+    # The buyer who has been sent the offer.
     buyer: Optional[User] = None
     # The date and time when the seller's offer was created.  <br><br>The returned timestamp is formatted as an <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org" target="_blank">ISO 8601</a> string, which is based on the 24-hour Coordinated Universal Time (UTC) clock.  <br><br><b>Format:</b> <code>[YYYY]-[MM]-[DD]T[hh]:[mm]:[ss].[sss]Z</code> <br><b>Example:</b> <code>2018-08-20T07:09:00.000Z</code>
     creation_date: Optional[str] = None
@@ -45,13 +45,13 @@ class Offer(AdditionalDataHolder, Parsable):
     last_modified_date: Optional[str] = None
     # A seller-defined message related to the offer being made. This message is sent to the list of "interested" buyers along with the offer message from eBay.
     message: Optional[str] = None
-    # A complex type that specifies a period of time using a specified time-measurement unit.
+    # The length of time that the offer is valid.  <br><br>The duration of the offer begins at the date and time denoted by <b>creationDate</b>. When the span of time specified by <b>offerDuration</b> passes beyond the <b>creationDate</b>, the offer expires.
     offer_duration: Optional[TimeDuration] = None
     # A unique eBay-assigned identifier for the offer.
     offer_id: Optional[str] = None
-    # The status of the offer that was extended to a buyer.
+    # The current state, or status, of an offer.  <br><br>Status states include <code>PENDING</code>, <code>COUNTERED</code>, <code>ACCEPTED</code>, and <code>DECLINED</code>.
     offer_status: Optional[OfferStatusEnum] = None
-    # This enum describes the types of offers that can be made in a buyer-seller discount negotiation.
+    # The type of offer being made.
     offer_type: Optional[OfferTypeEnum] = None
     # The list of items associated with the offer. <br><br>Currently, the offer list is restricted to a single offer.
     offered_items: Optional[list[OfferedItem]] = None

@@ -29,7 +29,7 @@
         "tags": [
           "offer"
         ],
-        "description": "This method evaluates a seller's current listings and returns the set of IDs that are eligible for a seller-initiated discount offer to a buyer.  <br><br>A listing ID is returned only when one or more buyers have shown an \"interest\" in the listing.  <br><br>If any buyers have shown interest in a listing, the seller can initiate a \"negotiation\" with them by calling <a href=\"/api-docs/sell/negotiation/resources/offer/methods/sendOfferToInterestedBuyers\">sendOfferToInterestedBuyers</a>, which sends all interested buyers a message that offers the listing at a discount.  <br><br>For details about how to create seller offers to buyers, see <a href=\"/api-docs/sell/static/marketing/offers-to-buyers.html\" title=\"Selling Integration Guide\">Sending offers to buyers</a>.",
+        "description": "This method evaluates a seller's current listings and returns the set of IDs that are eligible for a seller-initiated discount offer to a buyer.  <br><br>A listing ID is returned only when one or more buyers have shown an \"interest\" in the listing.  <br><br>If any buyers have shown interest in a listing, the seller can initiate a \"negotiation\" with them by calling <a href=\"/api-docs/sell/negotiation/resources/offer/methods/sendOfferToInterestedBuyers\">sendOfferToInterestedBuyers</a>, which sends all interested buyers a message that offers the listing at a discount.  <br><br>For details about how to create seller offers to buyers, see <a href=\"/api-docs/sell/static/marketing/offers-to-buyers.html\" title=\"Selling Integration Guide\">Sending offers to buyers</a>",
         "operationId": "findEligibleItems",
         "parameters": [
           {
@@ -338,7 +338,8 @@
         "description": "A complex type that describes the value of a monetary amount as represented by a global currency.",
         "properties": {
           "currency": {
-            "$ref": "#/components/schemas/CurrencyCodeEnum"
+            "$ref": "#/components/schemas/CurrencyCodeEnum",
+            "description": "The base currency applied to the <b>value</b> field to establish a monetary amount.  <br><br>The currency is represented as a 3-letter <a href=\"http://www.currency-iso.org/en/home/tables/table-a1.html\" title=\"www.currency-iso.org\" target=\"_blank\">ISO4217</a> currency code. For example, the code for the Canadian Dollar is <code>CAD</code>.  <br><br><b>Default:</b> The default currency of the eBay marketplace that hosts the listing."
           },
           "value": {
             "type": "string",
@@ -359,7 +360,8 @@
             "description": "A seller-defined message related to the offer being made.  <br><br>This message is sent to the list of \"interested\" buyers.  <br><br>To increase the conversion rate of the offers a seller makes to buyers, eBay recommends you always add a customized message to your offers.  <br><br><b>Maximum length:</b> 2,000 characters"
           },
           "offerDuration": {
-            "$ref": "#/components/schemas/TimeDuration"
+            "$ref": "#/components/schemas/TimeDuration",
+            "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> The <b>offerDuration</b> value will be set automatically based on the eBay marketplace, and each marketplace has one supported value. Due to this fact, we suggest that this container no longer be used. See <a href=\"/api-docs/sell/negotiation/overview.html#requirements\" target=\"_blank\">Negotiation API requirements and restrictions</a> for the <b>offerDuration</b> value for each marketplace.</p></div><br><br>The length of time, in days, the offer is valid from when it is created.<br><br>The duration of the offer begins at the date and time the offer is sent. When the span of time specified by <b>offerDuration</b> passes beyond the <b>creationDate</b>, the offer expires."
           },
           "offeredItems": {
             "type": "array",
@@ -375,7 +377,7 @@
       },
       "CurrencyCodeEnum": {
         "type": "string",
-        "description": "This enumerated type lists the three-letter <a href=\"http://www.iso.org/iso/home/standards/currency_codes.htm\" target=\"_blank\">ISO 4217</a> codes representing the supported world currencies.",
+        "description": "This enumerated type lists the three-letter <a href=\"http://www.iso.org/iso/home/standards/currency_codes.htm\" target=\"_blank\">ISO 4217</a> codes representing the supported world currencies.\n| - **AED**: The currency is the United Arab Emirates dirham.\n- **AFN**: The currency is the Afghan afghani.\n- **ALL**: The currency is the Albanian lek.\n- **AMD**: The currency is the Armenian dram.\n- **ANG**: The currency is the Netherlands Antillean guilder.\n- **AOA**: The currency is the Angolan kwanza.\n- **ARS**: The currency is the Argentine peso.\n- **AUD**: The currency is the Australian dollar.\n- **AWG**: The currency is the Aruban florin.\n- **AZN**: The currency is the Azerbaijani manat.\n- **BAM**: The currency is the Bosnia and Herzegovina convertible mark.\n- **BBD**: The currency is the Barbados dollar.\n- **BDT**: The currency is the Bangladeshi taka.\n- **BGN**: The currency is the Bulgarian lev.\n- **BHD**: The currency is the Bahraini dinar.\n- **BIF**: The currency is the Burundian franc.\n- **BMD**: The currency is the Bermudian dollar.\n- **BND**: The currency is the Brunei dollar.\n- **BOB**: The currency is the Bolivian Boliviano.\n- **BRL**: The currency is the Brazilian real.\n- **BSD**: The currency is the Bahamian dollar.\n- **BTN**: The currency is the Bhutanese ngultrum.\n- **BWP**: The currency is the Botswana pula.\n- **BYR**: The currency is the Belarusian ruble.\n- **BZD**: The currency is the Belize dollar.\n- **CAD**: The currency is the Canadian dollar.\n- **CDF**: The currency is the Congolese franc.\n- **CHF**: The currency is the Swiss franc.\n- **CLP**: The currency is the Chilean peso.\n- **CNY**: The currency is the Chinese yuan renminbi.\n- **COP**: The currency is the Colombian peso.\n- **CRC**: The currency is the Costa Rican colon.\n- **CUP**: The currency is the Cuban peso.\n- **CVE**: The currency is the Cape Verde escudo.\n- **CZK**: The currency is the Czech koruna.\n- **DJF**: The currency is the Djiboutian franc.\n- **DKK**: The currency is the Danish krone.\n- **DOP**: The currency is the Dominican peso.\n- **DZD**: The currency is the Algerian dinar.\n- **EGP**: The currency is the Egyptian pound.\n- **ERN**: The currency is the Eritrean nakfa.\n- **ETB**: The currency is the Ethiopian birr.\n- **EUR**: The currency is the European Union euro.\n- **FJD**: The currency is the Fiji dollar.\n- **FKP**: The currency is the Falkland Islands pound.\n- **GBP**: The currency is the British pound sterling.\n- **GEL**: The currency is the Georgian lari.\n- **GHS**: The currency is the Ghanaian cedi.\n- **GIP**: The currency is the Gibraltar pound.\n- **GMD**: The currency is the Gambian dalasi.\n- **GNF**: The currency is the Guinean franc.\n- **GTQ**: The currency is the Guatemalan quetzal.\n- **GYD**: The currency is the Guyanese dollar.\n- **HKD**: The currency is the Hong Kong dollar.\n- **HNL**: The currency is the Honduran lempira.\n- **HRK**: The currency is the Croatian kuna.\n- **HTG**: The currency is the Haitian gourde.\n- **HUF**: The currency is the Hungarian forint.\n- **IDR**: The currency is the Indonesian rupiah.\n- **ILS**: The currency is the Israeli new shekel.\n- **INR**: The currency is the Indian rupee.\n- **IQD**: The currency is the Iraqi dinar.\n- **IRR**: The currency is the Iranian rial.\n- **ISK**: The currency is the Icelandic krona.\n- **JMD**: The currency is the Jamaican dollar.\n- **JOD**: The currency is the Jordanian dinar.\n- **JPY**: The currency is the Japanese yen.\n- **KES**: The currency is the Kenyan shilling.\n- **KGS**: The currency is the Kyrgyzstani som.\n- **KHR**: The currency is the Cambodian riel.\n- **KMF**: The currency is the Comoro franc.\n- **KPW**: The currency is the North Korean won.\n- **KRW**: The currency is the South Korean won.\n- **KWD**: The currency is the Kuwaiti dinar.\n- **KYD**: The currency is the Cayman Islands dollar.\n- **KZT**: The currency is the Kazakhstani tenge.\n- **LAK**: The currency is the Lao kip.\n- **LBP**: The currency is the Lebanese pound.\n- **LKR**: The currency is the Sri Lankan rupee.\n- **LRD**: The currency is the Liberian dollar.\n- **LSL**: The currency is the Lesotho loti.\n- **LTL**: The currency is the Lithuanian litas.\n- **LYD**: The currency is the Libyan dinar.\n- **MAD**: The currency is the Moroccan dirham.\n- **MDL**: The currency is the Moldovan leu.\n- **MGA**: The currency is the Malagasy ariary.\n- **MKD**: The currency is the Macedonian denar.\n- **MMK**: The currency is the Myanmar kyat.\n- **MNT**: The currency is the Mongolian tugrik.\n- **MOP**: The currency is the Macanese pataca.\n- **MRO**: The currency is the Mauritanian ouguiya.\n- **MUR**: The currency is the Mauritian rupee.\n- **MVR**: The currency is the Maldivian rufiyaa.\n- **MWK**: The currency is the Malawian kwacha.\n- **MXN**: The currency is the Mexican peso.\n- **MYR**: The currency is the Malaysian ringgit.\n- **MZN**: The currency is the Mozambican metical.\n- **NAD**: The currency is the Namibian dollar.\n- **NGN**: The currency is the Nigerian naira.\n- **NIO**: The currency is the Nicaraguan cordoba oro.\n- **NOK**: The currency is the Norwegian krone.\n- **NPR**: The currency is the Nepalese rupee.\n- **NZD**: The currency is the New Zealand dollar.\n- **OMR**: The currency is the Omani rial.\n- **PAB**: The currency is the Panamanian balboa.\n- **PEN**: The currency is the Peruvian sol.\n- **PGK**: The currency is the Papua New Guinean kina.\n- **PHP**: The currency is the Philippine peso.\n- **PKR**: The currency is the Pakistani rupee.\n- **PLN**: The currency is the Polish zloty.\n- **PYG**: The currency is the Paraguayan guarani.\n- **QAR**: The currency is the Qatari riyal.\n- **RON**: The currency is the Romanian leu.\n- **RSD**: The currency is the Serbian dinar.\n- **RUB**: The currency is the Russian ruble.\n- **RWF**: The currency is the Rwandan franc.\n- **SAR**: The currency is the Saudi riyal.\n- **SBD**: The currency is the Solomon Islands dollar.\n- **SCR**: The currency is the Seychelles rupee.\n- **SDG**: The currency is the Sudanese pound.\n- **SEK**: The currency is the Swedish krona.\n- **SGD**: The currency is the Singapore dollar.\n- **SHP**: The currency is the Saint Helena pound.\n- **SLL**: The currency is the Sierra Leonean leone.\n- **SOS**: The currency is the Somali shilling.\n- **SRD**: The currency is the Surinamese dollar.\n- **STD**: The currency is the Sao Tome and Principe dobra.\n- **SYP**: The currency is the Syrian pound.\n- **SZL**: The currency is the Swazi lilangeni.\n- **THB**: The currency is the Thai baht.\n- **TJS**: The currency is the Tajikistani somoni.\n- **TMT**: The currency is the Turkmenistani manat.\n- **TND**: The currency is the Tunisian dinar.\n- **TOP**: The currency is the Tongan pa'anga.\n- **TRY**: The currency is the Turkish lira.\n- **TTD**: The currency is the Trinidad and Tobago dollar.\n- **TWD**: The currency is the New Taiwan dollar.\n- **TZS**: The currency is the Tanzanian shilling.\n- **UAH**: The currency is the Ukrainian hryvnia.\n- **UGX**: The currency is the Ugandan shilling.\n- **USD**: The currency is the United States dollar.\n- **UYU**: The currency is the Uruguayan peso.\n- **UZS**: The currency is the Uzbekistani som.\n- **VEF**: The currency is the Venezuelan bolivar.\n- **VND**: The currency is the Vietnamese dong.\n- **VUV**: The currency is the Vanuatu vatu.\n- **WST**: The currency is the Samoan tala.\n- **XAF**: The currency is the CFA franc BEAC.\n- **XCD**: The currency is the East Caribbean dollar.\n- **XOF**: The currency is the CFA franc BCEAO.\n- **XPF**: The currency is the CFP franc.\n- **YER**: The currency is the Yemeni rial.\n- **ZAR**: The currency is the South African rand.\n- **ZMW**: The currency is the Zambian kwacha.\n- **ZWL**: The currency is the Zimbabwean dollar.",
         "enum": [
           "AED",
           "AFN",
@@ -553,7 +555,8 @@
             "description": "If set to <code>true</code>, the buyer is allowed to make a counter-offer to the seller's offer."
           },
           "buyer": {
-            "$ref": "#/components/schemas/User"
+            "$ref": "#/components/schemas/User",
+            "description": "The buyer who has been sent the offer."
           },
           "creationDate": {
             "type": "string",
@@ -572,7 +575,8 @@
             "description": "A seller-defined message related to the offer being made. This message is sent to the list of \"interested\" buyers along with the offer message from eBay."
           },
           "offerDuration": {
-            "$ref": "#/components/schemas/TimeDuration"
+            "$ref": "#/components/schemas/TimeDuration",
+            "description": "The length of time that the offer is valid.  <br><br>The duration of the offer begins at the date and time denoted by <b>creationDate</b>. When the span of time specified by <b>offerDuration</b> passes beyond the <b>creationDate</b>, the offer expires."
           },
           "offeredItems": {
             "type": "array",
@@ -586,10 +590,12 @@
             "description": "A unique eBay-assigned identifier for the offer."
           },
           "offerStatus": {
-            "$ref": "#/components/schemas/OfferStatusEnum"
+            "$ref": "#/components/schemas/OfferStatusEnum",
+            "description": "The current state, or status, of an offer.  <br><br>Status states include <code>PENDING</code>, <code>COUNTERED</code>, <code>ACCEPTED</code>, and <code>DECLINED</code>."
           },
           "offerType": {
-            "$ref": "#/components/schemas/OfferTypeEnum"
+            "$ref": "#/components/schemas/OfferTypeEnum",
+            "description": "The type of offer being made."
           },
           "revision": {
             "type": "string",
@@ -599,7 +605,7 @@
       },
       "OfferStatusEnum": {
         "type": "string",
-        "description": "The status of the offer that was extended to a buyer.",
+        "description": "The status of the offer that was extended to a buyer.\n| - **PENDING**: The offer is awaiting a response from the buyer.\n- **RETRACTED**: The offer has been RETRACTED by the seller and the offer is no longer available.\n- **EXPIRED**: The offer reached its deadline and is no longer available to the buyer.\n- **CANCELLED**: The offer has been CANCELLED by the buyer.\n- **COUNTERED**: The buyer has created a counter-offer for the listing.\n- **DECLINED**: The buyer has declined the seller's offer.\n- **AUTO_DECLINED**: The buyer's counter-offer has been declined because it is below the threshold amount set by the seller.\n- **AUTO_ACCEPTED**: The buyer's counter-offer has been accepted because it is above the threshold amount set by the seller.\n- **ACCEPTED**: The buyer has accepted the offer that was sent by the seller.",
         "enum": [
           "PENDING",
           "RETRACTED",
@@ -614,7 +620,7 @@
       },
       "OfferTypeEnum": {
         "type": "string",
-        "description": "This enum describes the types of offers that can be made in a buyer-seller discount negotiation.",
+        "description": "This enum describes the types of offers that can be made in a buyer-seller discount negotiation.\n| - **SELLER_INITIATED_OFFER**: The offer was created by the seller and made available to a buyer.",
         "enum": [
           "SELLER_INITIATED_OFFER"
         ]
@@ -632,7 +638,8 @@
             "description": "This value is a unique eBay-assigned ID that identifies the listing to which the offer pertains.  <br><br>A <b>listingId</b> value is generated by eBay when you list an item with the Trading API.<!--  <br><br><i>Required if</i> you do not specify an <b>sku</b> value.-->"
           },
           "price": {
-            "$ref": "#/components/schemas/Amount"
+            "$ref": "#/components/schemas/Amount",
+            "description": "This value denotes the final discounted price of the listing in the offer being made to the buyer. This value must be lower than the original price of the item as stated in the original listing.  <br><br>The seller can use either this field to specify the exact discounted price of the listing or they can use the <b>discountPercentage</b> field to specify the percentage that the listing will be discounted, but not both.  <br><br><i>Required if</i> you do not specify a <b>discountPercentage</b> value."
           },
           "quantity": {
             "type": "integer",
@@ -702,7 +709,8 @@
         "description": "A complex type that specifies a period of time using a specified time-measurement unit.",
         "properties": {
           "unit": {
-            "$ref": "#/components/schemas/TimeDurationUnitEnum"
+            "$ref": "#/components/schemas/TimeDurationUnitEnum",
+            "description": "A time-measurement unit that specifies a singular period of time.  <br><br>A span of time is defined when you apply the value specified in the <b>value</b> field to the value specified for <b>unit</b>.  <br><br>Time-measurement units can be YEAR, MONTH, DAY, and so on. See <b>TimeDurationUnitEnum</b> for a complete list of possible time-measurement units."
           },
           "value": {
             "type": "integer",
@@ -713,7 +721,7 @@
       },
       "TimeDurationUnitEnum": {
         "type": "string",
-        "description": "An enum value that specifies the time-measurement unit that's used to express a time span.",
+        "description": "An enum value that specifies the time-measurement unit that's used to express a time span.\n| - **YEAR**: The Sell Negotiation API only supports DAY as a value. Do not use this value.\n- **MONTH**: The Sell Negotiation API only supports DAY as a value. Do not use this value.\n- **DAY**: Time duration is based on a number of days. This is the only supported value for the Sell Negotiation API.\n- **HOUR**: The Sell Negotiation API only supports DAY as a value. Do not use this value.\n- **CALENDAR_DAY**: The Sell Negotiation API only supports DAY as a value. Do not use this value.\n- **BUSINESS_DAY**: The Sell Negotiation API only supports DAY as a value. Do not use this value.\n- **MINUTE**: The Sell Negotiation API only supports DAY as a value. Do not use this value.\n- **SECOND**: The Sell Negotiation API only supports DAY as a value. Do not use this value.\n- **MILLISECOND**: The Sell Negotiation API only supports DAY as a value. Do not use this value.",
         "enum": [
           "YEAR",
           "MONTH",

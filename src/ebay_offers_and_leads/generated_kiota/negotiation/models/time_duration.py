@@ -29,7 +29,7 @@ class TimeDuration(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # An enum value that specifies the time-measurement unit that's used to express a time span.
+    # A time-measurement unit that specifies a singular period of time.  <br><br>A span of time is defined when you apply the value specified in the <b>value</b> field to the value specified for <b>unit</b>.  <br><br>Time-measurement units can be YEAR, MONTH, DAY, and so on. See <b>TimeDurationUnitEnum</b> for a complete list of possible time-measurement units.
     unit: Optional[TimeDurationUnitEnum] = None
     # An integer that represents an amount of time, as measured by the time-measurement unit specified in the <b>unit</b> field.
     value: Optional[int] = None
