@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.2.1 (12/14/2026)
+
+### Changed
+
+- Regenerated from the latest SDK definitions. No public API changes.
+
 ## 0.2.0 (11/26/2026)
 
 ### Breaking changes

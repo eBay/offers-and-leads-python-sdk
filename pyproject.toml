@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ebay-offers-and-leads-python-sdk"
-version = "0.2.0"
+version = "0.2.1"
 description = "eBay Offers and Leads SDK for Python."
 readme = "README.md"
 requires-python = ">=3.9"
