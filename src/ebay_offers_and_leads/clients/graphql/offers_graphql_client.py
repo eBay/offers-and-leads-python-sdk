@@ -104,7 +104,7 @@ class OffersGraphQLClient:
     ) -> AcceptOffer:
         return await self._run(
             lambda headers: self._client.accept_offer(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -119,7 +119,7 @@ class OffersGraphQLClient:
     ) -> BuyerNegotiationHistory:
         return await self._run(
             lambda headers: self._client.buyer_negotiation_history(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -134,7 +134,7 @@ class OffersGraphQLClient:
     ) -> CounterOffer:
         return await self._run(
             lambda headers: self._client.counter_offer(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -149,7 +149,7 @@ class OffersGraphQLClient:
     ) -> DeclineOffer:
         return await self._run(
             lambda headers: self._client.decline_offer(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -164,7 +164,7 @@ class OffersGraphQLClient:
     ) -> MakeOffer:
         return await self._run(
             lambda headers: self._client.make_offer(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -179,7 +179,7 @@ class OffersGraphQLClient:
     ) -> SellerNegotiationHistory:
         return await self._run(
             lambda headers: self._client.seller_negotiation_history(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
