@@ -9,10 +9,10 @@ Python client for eBay classified leads and related GraphQL operations.
 
 ## Installation
 
-From a checkout of this repository:
+Install from [PyPI](https://pypi.org/project/ebay-offers-and-leads-python-sdk/):
 
 ```bash
-python -m pip install .
+pip install ebay-offers-and-leads-python-sdk
 ```
 
 ## Usage
